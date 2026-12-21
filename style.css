@@ -1,0 +1,101 @@
+/* VOICE: warm, lucky, a little playful; clear like a good almanac
+   IDEA: a Korean fortune slip stamped with a red seal (dojang)
+   PICTURE: the fortune card with its seal and lottery balls; zodiac signs as red seal stamps
+   COLOUR and TYPE: jade green fields, white paper cards, vermilion seal, gold for lucky things / Gowun Batang headings + Inter body
+   LAYOUT: jade header band, one column of cards up to 760px, footer band in deep jade */
+:root{color-scheme:light dark;--bg:light-dark(#f4f7f5,#0f1714);--paper:light-dark(#fff,#18221e);--ink:light-dark(#1b211e,#eef2ef);--soft:light-dark(#5b6762,#a9b6b0);--line:light-dark(#dde5e1,#2a3631);--jade:#0f5c4a;--jade2:#0b4a3b;--seal:#c8322b;--gold:#e2a72e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Gowun Batang",Georgia,serif;line-height:1.15;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(32px,6vw,46px)}h2{font-size:clamp(24px,4vw,30px)}h3{font-size:20px}
+a{color:var(--jade)}:root[data-theme=dark] a{color:#5fc9a8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) a{color:#5fc9a8}}
+p{margin:0 0 1em}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
+.wrap{max-width:760px;margin:0 auto;padding:0 max(4vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* header */
+.top{background:var(--jade);color:#fff}
+.top .wrap{display:flex;align-items:center;gap:14px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:700 22px/1 "Gowun Batang",Georgia,serif;margin-right:auto}
+.brand .seal{width:36px;height:36px;font-size:18px}
+nav.main{display:flex;gap:4px;overflow-x:auto;max-width:100%}
+nav.main a{flex:none;color:#fff;text-decoration:none;font-size:15px;padding:10px 12px;border-radius:8px;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center}
+nav.main a[aria-current=page],nav.main a:hover{background:rgba(255,255,255,.14)}
+.hero{background:var(--jade);color:#fff;padding:22px 0 64px}
+.hero h1{color:#fff;margin-bottom:.25em}
+.hero p{color:#d6ece5;max-width:36em;margin:0}
+.crumbs{font-size:14px;color:#cfe6de;margin-bottom:10px}.crumbs a{color:#fff}
+main{margin-top:-44px;padding-bottom:40px}
+
+/* seal stamp */
+.seal{display:inline-grid;place-items:center;width:56px;height:56px;background:var(--seal);color:#fff;border-radius:8px;font:700 30px/1 "Noto Serif KR","Gowun Batang",serif;transform:rotate(-4deg);box-shadow:inset 0 0 0 3px rgba(255,255,255,.28);flex:none}
+
+/* cards */
+.card{background:var(--paper);border-radius:18px;padding:clamp(20px,4vw,32px);box-shadow:0 18px 40px -28px rgba(10,40,30,.55);margin-bottom:16px}
+.card>h2:first-child{margin-top:0}
+.sub{color:var(--soft);font-size:15px}
+.fortune .head{display:flex;gap:14px;align-items:center;margin-bottom:12px}
+.fortune .head h2{margin:0;font-size:clamp(22px,4.4vw,28px)}
+.date{color:var(--soft);font-size:14px;margin:2px 0 0}
+.stars{color:var(--gold);font-size:22px;letter-spacing:2px;white-space:nowrap}
+.msg{font:400 clamp(20px,4vw,24px)/1.45 "Gowun Batang",Georgia,serif;margin:6px 0 18px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:20px}
+.facts div{background:light-dark(#eef5f2,#1f2b26);border-radius:12px;padding:10px 12px}
+.facts small{display:block;color:var(--soft);font-size:13px}.facts b{font-size:16px}
+@media(max-width:340px){.facts{grid-template-columns:1fr 1fr}}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 12px}
+.tabs button{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--paper);cursor:pointer;font-size:14px}
+.tabs button[aria-selected=true]{background:var(--jade);border-color:var(--jade);color:#fff}
+.balls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.ball{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:#fff;color:#1b211e;border:2px solid #d8dfdb;box-shadow:inset -4px -6px 10px rgba(0,0,0,.08);animation:pop .4s ease both}
+.ball.xb{background:var(--seal);border-color:var(--seal);color:#fff}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.odds{font-size:13px;color:var(--soft);margin:4px 0 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border-radius:24px;border:0;background:var(--jade);color:#fff!important;text-decoration:none;font-weight:600;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink)!important;border:1px solid var(--line)}
+
+/* finder */
+.finder{display:flex;gap:8px;flex-wrap:wrap;align-items:end}
+.finder label{display:grid;gap:4px;font-size:14px;color:var(--soft)}
+.finder input,.finder select{height:48px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--paper);font-size:16px;width:8em}
+.finder select{width:9em}
+.res{display:flex;gap:16px;align-items:flex-start;margin-top:20px;padding-top:20px;border-top:1px solid var(--line)}
+.res-k{margin:0;color:var(--soft);font-size:14px}.res-n{font:700 30px/1.2 "Gowun Batang",Georgia,serif;margin:0 0 6px}
+.res-n span{font-size:20px;color:var(--soft)}.res-note{font-size:15px}
+.err{color:var(--seal);margin-top:12px}
+
+/* sign grid */
+.signs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media(max-width:560px){.signs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.signs a{display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 6px;border:1px solid var(--line);border-radius:14px;text-decoration:none;color:var(--ink);text-align:center}
+.signs a:hover{border-color:var(--jade)}
+.char{display:block;flex:none;max-width:100%;height:auto}
+.char-box{flex:none;display:block;width:64px;height:64px}
+.tag{display:inline-block;background:var(--seal);color:#fff;border-radius:5px;font:700 12px/1 "Noto Serif KR",serif;padding:4px 5px;vertical-align:3px}
+.hero-row{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.hero-row>.char{width:clamp(84px,22vw,132px)}
+.res-n .tag{font-size:14px;vertical-align:6px;color:#fff}
+.signs b{font-size:16px}.signs small{color:var(--soft);font-size:13px;line-height:1.3}
+
+/* tables and lists */
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--soft);font-weight:600}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}
+ul.plain{padding-left:1.2em;margin:0 0 1em}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pills a{padding:8px 14px;border:1px solid var(--line);border-radius:20px;text-decoration:none;font-size:15px}
+.ad-slot:empty{display:none}
+.note{font-size:14px;color:var(--soft)}
+
+/* footer */
+footer{background:var(--jade2);color:#cfe3dc;font-size:14px;padding:28px 0 36px}
+footer a{color:#fff}footer nav{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,90px);background:#1b211e;color:#fff;padding:11px 18px;border-radius:22px;font-size:14px;transition:transform .3s,visibility .3s;z-index:9;visibility:hidden}
+.toast.on{transform:translate(-50%,0);visibility:visible}
