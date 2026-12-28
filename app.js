@@ -121,6 +121,74 @@
     });
   });
 
+  // Lottery pages: today's numbers for every sign + next draw countdown
+  function tzParts(date, tz) {
+    var o = {}; new Intl.DateTimeFormat('en-US', { timeZone: tz, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', weekday: 'short' })
+      .formatToParts(date).forEach(function (x) { o[x.type] = x.value; });
+    return o;
+  }
+  function zoned(y, m, d, hh, mm, tz) {
+    var guess = Date.UTC(y, m - 1, d, hh, mm);
+    for (var k = 0; k < 2; k++) {
+      var p = tzParts(new Date(guess), tz);
+      var asUtc = Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute);
+      guess += Date.UTC(y, m - 1, d, hh, mm) - asUtc;
+    }
+    return guess;
+  }
+  function nextDraw(lot) {
+    var now = Date.now(), wd = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    for (var i = 0; i < 9; i++) {
+      var p = tzParts(new Date(now + i * 864e5), lot.tz);
+      if (lot.days.indexOf(wd.indexOf(p.weekday)) < 0) continue;
+      var t = zoned(+p.year, +p.month, +p.day, lot.hh, lot.mm, lot.tz);
+      if (t > now) return t;
+    }
+    return null;
+  }
+  $$('[data-lotpage]').forEach(function (box) {
+    var lot = LOT.filter(function (l) { return l.id === box.dataset.lotpage; })[0]; if (!lot) return;
+    var mine = store.get('ld-sign');
+    var rows = SIGNS.map(function (s, i) {
+      var d = draw(rng(fortune(i).seed + hash(lot.id)), lot);
+      return '<tr' + (s.slug === mine ? ' class="mine"' : '') + '><td><a href="' + box.dataset.base + s.slug + '/">' + s.name + '</a> <span lang="ko">' + s.ko + '</span></td><td class="balls sm">' + ballsHTML(d) + '</td></tr>';
+    });
+    var tb = $('tbody', box); if (tb) tb.innerHTML = rows.join('');
+    var g = $('#lotgen', box.ownerDocument);
+    if (g) {
+      var cr = cryptoRng(), out = $('.balls', g);
+      var go = function () { out.innerHTML = ballsHTML(draw(cr, lot)); };
+      go(); $('#again', g).addEventListener('click', go);
+    }
+  });
+
+  function lotById(id) { return LOT.filter(function (l) { return l.id === id; })[0]; }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  $$('[data-timer]').forEach(function (box) {
+    var lot = lotById(box.dataset.timer); if (!lot) return;
+    var t = nextDraw(lot), held = 0, when = $('[data-when]', box);
+    var setWhen = function () { if (t && when) when.textContent = new Date(t).toLocaleString(undefined, { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + ' · your local time'; };
+    var u = function (k, v) { var el = $('[data-u=' + k + ']', box); if (el) el.textContent = pad(v); };
+    setWhen();
+    var tick = function () {
+      if (!t) return;
+      var s = Math.floor((t - Date.now()) / 1000);
+      if (s <= 0) {
+        if (!held) { held = Date.now(); box.classList.add('live'); if (when) when.textContent = 'The draw is happening now. The timer will switch to the next draw shortly.'; }
+        u('d', 0); u('h', 0); u('m', 0); u('s', 0);
+        if (Date.now() - held > 60000) { held = 0; box.classList.remove('live'); t = nextDraw(lot); setWhen(); }
+        return;
+      }
+      u('d', Math.floor(s / 86400)); u('h', Math.floor(s % 86400 / 3600)); u('m', Math.floor(s % 3600 / 60)); u('s', s % 60);
+    };
+    tick(); setInterval(tick, 1000);
+  });
+  $$('[data-mini]').forEach(function (el) {
+    var lot = lotById(el.dataset.mini); if (!lot) return;
+    var f = function () { var t = nextDraw(lot); if (!t) return; var s = Math.floor((t - Date.now()) / 1000); el.textContent = 'Next draw in ' + Math.floor(s / 86400) + 'd ' + Math.floor(s % 86400 / 3600) + 'h ' + Math.floor(s % 3600 / 60) + 'm'; };
+    f(); setInterval(f, 30000);
+  });
+
   // Lucky number generator page
   var gen = $('#generator');
   if (gen) {

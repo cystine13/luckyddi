@@ -99,3 +99,20 @@ footer{background:var(--jade2);color:#cfe3dc;font-size:14px;padding:28px 0 36px}
 footer a{color:#fff}footer nav{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:12px}
 .toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,90px);background:#1b211e;color:#fff;padding:11px 18px;border-radius:22px;font-size:14px;transition:transform .3s,visibility .3s;z-index:9;visibility:hidden}
 .toast.on{transform:translate(-50%,0);visibility:visible}
+
+.balls.sm{margin:0;gap:4px}.balls.sm .ball{animation:none;border-width:1px;width:30px;height:30px;font-size:13px;line-height:30px}
+tr.mine{background:#fff7e0}
+.lotcards{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.lotcards a{display:block;padding:14px;border:1px solid #e5e7eb;border-radius:12px;text-decoration:none;color:inherit}
+.lotcards a b{display:block;font-size:18px;margin-bottom:4px}
+[data-countdown]{font-size:16px}
+
+.timer{border-top:6px solid var(--lc);text-align:center}
+.timer h2{margin-bottom:12px}
+.tbox{display:flex;justify-content:center;gap:10px;margin:4px 0 10px}
+.tbox div{display:flex;flex-direction:column;align-items:center;min-width:64px}
+.tbox b{display:block;width:64px;padding:10px 0;border-radius:12px;background:var(--lc);color:#fff;font-size:30px;font-variant-numeric:tabular-nums;line-height:1.1}
+.tbox span{font-size:12px;color:#6b7280;margin-top:6px;text-transform:uppercase;letter-spacing:.05em}
+.timer.live .tbox b{animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.45}}
+.mini{font-weight:700;font-size:14px}
