@@ -162,6 +162,26 @@
     }
   });
 
+  $$('[data-dreamnums]').forEach(function (box) {
+    var key = box.dataset.dreamnums;
+    var rows = LOT.map(function (lot) {
+      var d = draw(rng(hash('dream:' + key + ':' + dkey) + hash(lot.id)), lot);
+      return '<tr><td><a href="' + (box.dataset.link || '').replace('LOTSLUG', lot.slug) + '">' + lot.name + '</a></td><td class="balls sm">' + ballsHTML(d) + '</td></tr>';
+    });
+    var tb = $('tbody', box); if (tb) tb.innerHTML = rows.join('');
+  });
+
+  $$('[data-seollal]').forEach(function (box) {
+    var p = box.dataset.seollal.split('-'), e = box.dataset.end.split('-');
+    var start = new Date(+p[0], +p[1] - 1, +p[2]), end = new Date(+e[0], +e[1] - 1, +e[2]);
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var c = $('[data-gbcount]', box), h = $('.gb-h', box);
+    if (today >= end) { box.style.display = 'none'; return; }
+    if (today >= start) { if (h) h.textContent = 'Happy Year of the Goat!'; if (c) c.textContent = 'The Fire Goat year has begun. Read your 2027 forecast below.'; return; }
+    var days = Math.round((start - today) / 864e5);
+    if (c) c.innerHTML = '<b>' + days + '</b> ' + (days === 1 ? 'day' : 'days') + ' to the Korean New Year';
+  });
+
   function lotById(id) { return LOT.filter(function (l) { return l.id === id; })[0]; }
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   $$('[data-timer]').forEach(function (box) {

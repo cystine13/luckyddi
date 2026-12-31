@@ -116,3 +116,11 @@ tr.mine{background:#fff7e0}
 .timer.live .tbox b{animation:blink 1s infinite}
 @keyframes blink{50%{opacity:.45}}
 .mini{font-weight:700;font-size:14px}
+
+.goatban{display:flex;gap:16px;align-items:center;border:2px solid var(--seal);background:linear-gradient(135deg,#fff 60%,#fdf0ee)}
+.goatban>.char{flex:none}
+.goatban .gb-pre{margin:0;color:var(--seal);font-size:14px}
+.goatban .gb-h{margin:.15em 0 .2em}
+.goatban .gb-count{margin:0 0 10px;font-weight:700;font-size:18px}
+.goatban .gb-count b{font-size:28px;color:var(--seal)}
+@media(max-width:520px){.goatban{flex-direction:column;align-items:flex-start}}
